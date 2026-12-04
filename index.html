@@ -1,38 +1,36 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Controle de Concreto - Jardim Bacabal</title>
 
 <style>
+*{box-sizing:border-box}
 
 body{
-font-family:Arial;
+font-family:Arial,sans-serif;
 margin:0;
 background:#0f172a;
 color:white;
-padding-bottom:190px;
+padding-bottom:225px;
 }
 
 header{
 background:#020617;
-padding:12px;
+padding:14px 10px;
 text-align:center;
-box-shadow:0 3px 10px rgba(0,0,0,0.6);
+box-shadow:0 3px 10px rgba(0,0,0,.6);
 }
 
 header p{
 color:#94a3b8;
-margin:2px;
+margin:3px;
 font-size:13px;
 }
 
-h1{
-font-size:20px;
-margin:4px;
-}
+h1{font-size:20px;margin:4px}
 
 h2{
 padding-left:10px;
@@ -48,29 +46,20 @@ h2 .badge{
 background:#0ea5e9;
 color:#020617;
 font-size:11px;
-padding:2px 8px;
+padding:3px 8px;
 border-radius:20px;
 font-weight:bold;
 }
 
-h2.lajes{
-color:#facc15;
-}
-
-h2.lajes .badge{
-background:#facc15;
-}
+h2.lajes{color:#facc15}
+h2.lajes .badge{background:#facc15}
 
 .subtotal{
 padding:0 10px;
-font-size:13px;
+font-size:12px;
 color:#94a3b8;
 margin-top:-6px;
 margin-bottom:6px;
-}
-
-.subtotal b{
-color:#e2e8f0;
 }
 
 .container{
@@ -88,24 +77,23 @@ gap:8px;
 
 .card{
 background:#1e293b;
-padding:12px;
+padding:12px 8px;
 border-radius:8px;
 text-align:center;
 cursor:pointer;
 border:2px solid transparent;
 font-size:14px;
-transition:0.2s;
+transition:.2s;
 }
 
 .card:hover{
-transform:scale(1.03);
 border-color:#38bdf8;
 }
 
 .card.active{
 background:#0ea5e9;
 border-color:#38bdf8;
-transform:scale(1.02);
+transform:scale(1.01);
 }
 
 .card.laje.active{
@@ -117,27 +105,39 @@ color:#020617;
 .medida{
 font-size:11px;
 color:#94a3b8;
-margin-top:2px;
+margin-top:4px;
 }
 
 .card.laje.active .medida{
 color:#334155;
 }
 
+.area{
+font-size:11px;
+color:#cbd5e1;
+margin-top:3px;
+}
+
+.card.laje.active .area{
+color:#334155;
+}
+
 .volume{
 font-size:16px;
 font-weight:bold;
-margin-top:3px;
+margin-top:4px;
 }
 
 .footer{
 position:fixed;
 bottom:0;
+left:0;
 width:100%;
 background:#020617;
 padding:10px;
 text-align:center;
-box-shadow:0 -3px 10px rgba(0,0,0,0.7);
+box-shadow:0 -3px 10px rgba(0,0,0,.7);
+z-index:10;
 }
 
 .resumo{
@@ -145,29 +145,30 @@ display:flex;
 justify-content:space-around;
 font-size:12px;
 color:#94a3b8;
-margin-bottom:6px;
+margin-bottom:7px;
 }
 
 .resumo b{
 display:block;
 color:#e2e8f0;
 font-size:14px;
+margin-top:3px;
 }
 
 .total{
 font-size:17px;
 font-weight:bold;
-line-height:1.3;
+line-height:1.4;
 color:#4ade80;
 }
 
-.footer div.linhaqtd{
-font-size:14px;
-margin-top:2px;
+.linhaqtd{
+font-size:13px;
+margin-top:3px;
 }
 
 button{
-margin:4px;
+margin:5px 3px;
 padding:10px 14px;
 border:none;
 border-radius:6px;
@@ -177,59 +178,88 @@ background:#ef4444;
 cursor:pointer;
 }
 
-button.gerar{
-background:#22c55e;
-}
+button.gerar{background:#22c55e}
 
 select{
-padding:6px;
+padding:7px;
 border-radius:6px;
 border:none;
-margin-top:4px;
+margin-top:5px;
 font-size:14px;
 }
 
+.legenda{
+font-size:10px;
+color:#64748b;
+text-align:center;
+padding:5px;
+}
+
+@media(max-width:360px){
+.resumo{font-size:11px}
+.total{font-size:15px}
+.card{padding:10px 5px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-
 <h1>Calculadora de Concreto</h1>
-
 <p>Obra: Jardim Bacabal</p>
 <p>Mestre de Obra: Carlos</p>
 <p>Engenheiro: Felipe Rodrigues</p>
-
 </header>
 
-<h2>Paredes Laterais (E / D) <span class="badge">PAREDES</span></h2>
+<h2>Paredes Laterais (E / D)
+<span class="badge">PAREDES</span></h2>
 <div class="container" id="pares"></div>
 
-<h2>Paredes Centrais <span class="badge">PAREDES</span></h2>
+<h2>Paredes Centrais
+<span class="badge">PAREDES</span></h2>
 <div class="container" id="C"></div>
 
-<h2 class="lajes">Lajes (E / D) <span class="badge">10cm</span></h2>
+<h2 class="lajes">Lajes (E / D)
+<span class="badge">10cm</span></h2>
 <div class="container" id="lajesPares"></div>
 
-<h2 class="lajes">Lajes Únicas <span class="badge">10cm</span></h2>
+<h2 class="lajes">Lajes Únicas
+<span class="badge">10cm</span></h2>
 <div class="container" id="lajesUnicas"></div>
+
+<div class="legenda">
+Selecione os itens que serão concretados.
+Toque novamente para desmarcar.
+</div>
 
 <div class="footer">
 
 <div class="resumo">
-<div>Paredes<br><b><span id="volParedes">0</span> m³</b></div>
-<div>Lajes<br><b><span id="volLajes">0</span> m³</b></div>
-<div>Peso<br><b><span id="ton">0</span> t</b></div>
+<div>
+Paredes
+<b><span id="volParedes">0.000</span> m³</b>
+</div>
+
+<div>
+Lajes
+<b><span id="volLajes">0.000</span> m³</b>
+</div>
+
+<div>
+Peso estimado
+<b><span id="ton">0.00</span> t</b>
+</div>
 </div>
 
 <div class="total">
-Volume total c/ perda: <span id="volume">0</span> m³
+Volume total c/ perda:
+<span id="volume">0.000</span> m³
 </div>
 
 <div class="linhaqtd">
-Paredes: <span id="qtdP">0</span> | Lajes: <span id="qtdL">0</span>
+Paredes: <span id="qtdP">0</span> |
+Lajes: <span id="qtdL">0</span>
 </div>
 
 <select id="periodo">
@@ -246,10 +276,19 @@ Paredes: <span id="qtdP">0</span> | Lajes: <span id="qtdL">0</span>
 
 <script>
 
-const PERDA = 1.10
-const ESPESSURA_LAJE = 0.10
+// ======================================
+// CONFIGURAÇÕES GERAIS
+// ======================================
 
-const ladoE=[
+const PERDA = 1.10;
+const ESPESSURA_LAJE = 0.10;
+const DENSIDADE_CONCRETO = 2.5;
+
+// ======================================
+// PAREDES LATERAIS ESQUERDAS
+// ======================================
+
+const ladoE = [
 ["Parede 01 E",0.664],
 ["Parede 02 E",1.182],
 ["Parede 03 E",0.802],
@@ -265,9 +304,13 @@ const ladoE=[
 ["Parede 13 E",0.395],
 ["Parede 14 E",1.440],
 ["Parede 15 E",1.114]
-]
+];
 
-const ladoD=[
+// ======================================
+// PAREDES LATERAIS DIREITAS
+// ======================================
+
+const ladoD = [
 ["Parede 01 D",0.664],
 ["Parede 02 D",1.313],
 ["Parede 03 D",0.802],
@@ -282,9 +325,13 @@ const ladoD=[
 ["Parede 13 D",0.395],
 ["Parede 14 D",1.440],
 ["Parede 15 D",1.114]
-]
+];
 
-const centrais=[
+// ======================================
+// PAREDES CENTRAIS
+// ======================================
+
+const centrais = [
 ["Parede 16",1.278],
 ["Parede 17",1.293],
 ["Parede 18",0.568],
@@ -296,16 +343,22 @@ const centrais=[
 ["Parede 24",0.497],
 ["Parede 25 / 7 menor",1.061],
 ["Parede 26 / 8 maior",0.918]
-]
+];
 
-// Lajes: [nome, largura, comprimento]
-// volume calculado como largura * comprimento * espessura (10cm)
+// ======================================
+// CÁLCULO DAS LAJES
+// ======================================
 
-function volLaje(l,c){
-return l*c*ESPESSURA_LAJE
+function volLaje(area){
+return area * ESPESSURA_LAJE;
 }
 
-const lajeE=[
+// ======================================
+// LAJES LATERAIS E / D
+// Formato: [nome, largura, comprimento]
+// ======================================
+
+const lajeE = [
 ["L1E",3.04,3.34],
 ["L2E",1.06,3.13],
 ["L3E",1.89,1.97],
@@ -313,9 +366,9 @@ const lajeE=[
 ["L5E",2.89,3.63],
 ["L6E",3.78,2.57],
 ["L7E",3.78,1.88]
-]
+];
 
-const lajeD=[
+const lajeD = [
 ["L1D",3.04,3.34],
 ["L2D",1.06,3.13],
 ["L3D",1.89,1.97],
@@ -323,224 +376,433 @@ const lajeD=[
 ["L5D",2.89,3.63],
 ["L6D",3.78,2.57],
 ["L7D",3.78,1.88]
-]
+];
 
-const lajeUnicas=[
+// ======================================
+// LAJES ÚNICAS RETANGULARES
+// ======================================
+
+const lajeUnicas = [
 ["L8/L9",3.58,2.78],
 ["L10",1.59,4.47],
 ["L11",1.59,4.47],
 ["L12",3.58,1.59],
 ["L13",3.73,1.59]
-]
+];
 
-let totalParedes=0
-let totalLajes=0
-let qtdP=0
-let qtdL=0
-let selecionadas=[]
+// ======================================
+// NOVAS LAJES
+// ======================================
+
+// Laje 14:
+// Medidas: 1,65 x 3,73 m
+// Área: 6,1545 m²
+// Volume: 0,61545 m³
+
+const laje14 = {
+nome:"Laje 14",
+area:1.65 * 3.73,
+medida:"1,65 x 3,73 m"
+};
+
+// Laje 15:
+// Formato irregular.
+// Área externa calculada: 7,8555 m².
+// Vão central considerado: 1,05 x 1,35 m.
+// Área líquida provisória: 6,438 m².
+//
+// IMPORTANTE:
+// Confirme as dimensões do vão antes da
+// execução. A área pode ser ajustada aqui.
+
+const laje15 = {
+nome:"Laje 15",
+area:6.438,
+medida:"Formato irregular",
+detalhe:"Área líquida - vão descontado"
+};
+
+// ======================================
+// CONTROLE DOS TOTAIS
+// ======================================
+
+let selecionadas = new Map();
+
+function calcularTotais(){
+
+let totalParedes = 0;
+let totalLajes = 0;
+let qtdP = 0;
+let qtdL = 0;
+
+selecionadas.forEach(item=>{
+
+if(item.tipo === "PAREDE"){
+totalParedes += item.volume;
+qtdP++;
+}else{
+totalLajes += item.volume;
+qtdL++;
+}
+
+});
+
+return {
+totalParedes,
+totalLajes,
+qtdP,
+qtdL
+};
+
+}
+
+// ======================================
+// ATUALIZAÇÃO DOS INDICADORES
+// ======================================
 
 function atualizar(){
 
-let total = totalParedes + totalLajes
-let volumeComPerda = total * PERDA
-let peso = total * 2.5
+const totais = calcularTotais();
 
-document.getElementById("volParedes").innerText=totalParedes.toFixed(3)
-document.getElementById("volLajes").innerText=totalLajes.toFixed(3)
-document.getElementById("volume").innerText=volumeComPerda.toFixed(3)
-document.getElementById("ton").innerText=peso.toFixed(2)
-document.getElementById("qtdP").innerText=qtdP
-document.getElementById("qtdL").innerText=qtdL
+const total = totais.totalParedes + totais.totalLajes;
+const volumeComPerda = total * PERDA;
+const peso = total * DENSIDADE_CONCRETO;
+
+document.getElementById("volParedes").innerText =
+totais.totalParedes.toFixed(3);
+
+document.getElementById("volLajes").innerText =
+totais.totalLajes.toFixed(3);
+
+document.getElementById("volume").innerText =
+volumeComPerda.toFixed(3);
+
+document.getElementById("ton").innerText =
+peso.toFixed(2);
+
+document.getElementById("qtdP").innerText =
+totais.qtdP;
+
+document.getElementById("qtdL").innerText =
+totais.qtdL;
 
 }
+
+// ======================================
+// SELEÇÃO DOS ITENS
+// ======================================
+
+function alternarSelecao(id,item,card){
+
+if(selecionadas.has(id)){
+selecionadas.delete(id);
+card.classList.remove("active");
+}else{
+selecionadas.set(id,item);
+card.classList.add("active");
+}
+
+atualizar();
+
+}
+
+// ======================================
+// CRIAR CARTÃO DE PAREDE
+// ======================================
 
 function criarCardParede(p){
 
-let card=document.createElement("div")
-card.className="card"
+const [nome,volume] = p;
 
-card.innerHTML=`
-<div>${p[0]}</div>
-<div class="volume">${p[1].toFixed(3)} m³</div>
-`
+const card = document.createElement("div");
+card.className = "card";
 
-card.onclick=()=>{
-
-if(card.classList.contains("active")){
-card.classList.remove("active")
-totalParedes-=p[1]
-qtdP--
-selecionadas=selecionadas.filter(item=>item!==`PAREDE - ${p[0]} (${p[1].toFixed(3)} m³)`)
-}else{
-card.classList.add("active")
-totalParedes+=p[1]
-qtdP++
-selecionadas.push(`PAREDE - ${p[0]} (${p[1].toFixed(3)} m³)`)
-}
-
-atualizar()
-
-}
-
-return card
-}
-
-function criarCardLaje(nome,l,c){
-
-let volume=volLaje(l,c)
-
-let card=document.createElement("div")
-card.className="card laje"
-
-card.innerHTML=`
+card.innerHTML = `
 <div>${nome}</div>
-<div class="medida">${l.toFixed(2)} x ${c.toFixed(2)} m</div>
 <div class="volume">${volume.toFixed(3)} m³</div>
-`
+`;
 
-card.onclick=()=>{
+const id = "PAREDE_" + nome;
 
-if(card.classList.contains("active")){
-card.classList.remove("active")
-totalLajes-=volume
-qtdL--
-selecionadas=selecionadas.filter(item=>item!==`LAJE - ${nome} (${l.toFixed(2)}x${c.toFixed(2)}m = ${volume.toFixed(3)} m³)`)
-}else{
-card.classList.add("active")
-totalLajes+=volume
-qtdL++
-selecionadas.push(`LAJE - ${nome} (${l.toFixed(2)}x${c.toFixed(2)}m = ${volume.toFixed(3)} m³)`)
-}
+card.onclick = ()=>{
 
-atualizar()
+alternarSelecao(id,{
+tipo:"PAREDE",
+nome:nome,
+volume:volume
+},card);
+
+};
+
+return card;
 
 }
 
-return card
+// ======================================
+// CRIAR CARTÃO DE LAJE
+// ======================================
+
+function criarCardLaje(nome,area,medida,detalhe=""){
+
+const volume = volLaje(area);
+
+const card = document.createElement("div");
+card.className = "card laje";
+
+card.innerHTML = `
+<div>${nome}</div>
+<div class="medida">${medida}</div>
+<div class="area">Área: ${area.toFixed(4)} m²</div>
+${detalhe ? `<div class="medida">${detalhe}</div>` : ""}
+<div class="volume">${volume.toFixed(3)} m³</div>
+`;
+
+const id = "LAJE_" + nome;
+
+card.onclick = ()=>{
+
+alternarSelecao(id,{
+tipo:"LAJE",
+nome:nome,
+area:area,
+volume:volume,
+medida:medida,
+detalhe:detalhe
+},card);
+
+};
+
+return card;
+
 }
+
+// ======================================
+// MONTAR PAREDES
+// ======================================
 
 function criarPares(){
 
-const container=document.getElementById("pares")
-container.innerHTML=""
+const container = document.getElementById("pares");
+container.innerHTML = "";
 
-let max = Math.max(ladoE.length, ladoD.length)
+const max = Math.max(ladoE.length,ladoD.length);
 
 for(let i=0;i<max;i++){
 
-let linha=document.createElement("div")
-linha.className="linha"
+const linha = document.createElement("div");
+linha.className = "linha";
 
 if(ladoE[i]){
-linha.appendChild(criarCardParede(ladoE[i]))
+linha.appendChild(criarCardParede(ladoE[i]));
 }else{
-linha.appendChild(document.createElement("div"))
+linha.appendChild(document.createElement("div"));
 }
 
 if(ladoD[i]){
-linha.appendChild(criarCardParede(ladoD[i]))
+linha.appendChild(criarCardParede(ladoD[i]));
 }else{
-linha.appendChild(document.createElement("div"))
+linha.appendChild(document.createElement("div"));
 }
 
-container.appendChild(linha)
+container.appendChild(linha);
 
 }
 
-const c=document.getElementById("C")
+const c = document.getElementById("C");
+c.innerHTML = "";
+
 centrais.forEach(p=>{
-c.appendChild(criarCardParede(p))
-})
+c.appendChild(criarCardParede(p));
+});
 
 }
+
+// ======================================
+// MONTAR LAJES
+// ======================================
 
 function criarLajes(){
 
-const container=document.getElementById("lajesPares")
-container.innerHTML=""
+const container = document.getElementById("lajesPares");
+container.innerHTML = "";
 
-let max = Math.max(lajeE.length, lajeD.length)
+const max = Math.max(lajeE.length,lajeD.length);
 
 for(let i=0;i<max;i++){
 
-let linha=document.createElement("div")
-linha.className="linha"
+const linha = document.createElement("div");
+linha.className = "linha";
 
 if(lajeE[i]){
-let [nome,l,c]=lajeE[i]
-linha.appendChild(criarCardLaje(nome,l,c))
+const [nome,l,c] = lajeE[i];
+linha.appendChild(
+criarCardLaje(nome,l*c,`${l.toFixed(2)} x ${c.toFixed(2)} m`)
+);
 }else{
-linha.appendChild(document.createElement("div"))
+linha.appendChild(document.createElement("div"));
 }
 
 if(lajeD[i]){
-let [nome,l,c]=lajeD[i]
-linha.appendChild(criarCardLaje(nome,l,c))
+const [nome,l,c] = lajeD[i];
+linha.appendChild(
+criarCardLaje(nome,l*c,`${l.toFixed(2)} x ${c.toFixed(2)} m`)
+);
 }else{
-linha.appendChild(document.createElement("div"))
+linha.appendChild(document.createElement("div"));
 }
 
-container.appendChild(linha)
+container.appendChild(linha);
 
 }
 
-const u=document.getElementById("lajesUnicas")
+// Lajes únicas antigas
+
+const u = document.getElementById("lajesUnicas");
+u.innerHTML = "";
+
 lajeUnicas.forEach(([nome,l,c])=>{
-u.appendChild(criarCardLaje(nome,l,c))
-})
+
+u.appendChild(
+criarCardLaje(
+nome,
+l*c,
+`${l.toFixed(2)} x ${c.toFixed(2)} m`
+)
+);
+
+});
+
+// Laje 14
+
+u.appendChild(
+criarCardLaje(
+laje14.nome,
+laje14.area,
+laje14.medida
+)
+);
+
+// Laje 15
+
+u.appendChild(
+criarCardLaje(
+laje15.nome,
+laje15.area,
+laje15.medida,
+laje15.detalhe
+)
+);
 
 }
+
+// ======================================
+// LIMPAR SELEÇÕES
+// ======================================
 
 function limpar(){
-document.querySelectorAll(".card").forEach(c=>{
-c.classList.remove("active")
-})
 
-totalParedes=0
-totalLajes=0
-qtdP=0
-qtdL=0
-selecionadas=[]
+document.querySelectorAll(".card").forEach(card=>{
+card.classList.remove("active");
+});
 
-atualizar()
+selecionadas.clear();
+
+atualizar();
+
 }
+
+// ======================================
+// GERAR PEDIDO PARA WHATSAPP
+// ======================================
 
 function gerar(){
 
-let periodo=document.getElementById("periodo").value
+const periodo = document.getElementById("periodo").value;
+const totais = calcularTotais();
 
-let total = totalParedes + totalLajes
-let volumeComPerda = total * PERDA
-let peso = total * 2.5
+const total = totais.totalParedes + totais.totalLajes;
+const volumeComPerda = total * PERDA;
+const peso = total * DENSIDADE_CONCRETO;
 
-let texto=`OBRA: Jardim Bacabal
+if(selecionadas.size === 0){
+alert("Selecione pelo menos um item para gerar o pedido.");
+return;
+}
+
+let itens = [];
+
+selecionadas.forEach(item=>{
+
+if(item.tipo === "PAREDE"){
+
+itens.push(
+`PAREDE - ${item.nome} (${item.volume.toFixed(3)} m³)`
+);
+
+}else{
+
+let descricao =
+`LAJE - ${item.nome}`;
+
+if(item.area !== undefined){
+descricao += ` | Área: ${item.area.toFixed(4)} m²`;
+}
+
+if(item.medida){
+descricao += ` | ${item.medida}`;
+}
+
+if(item.detalhe){
+descricao += ` | ${item.detalhe}`;
+}
+
+descricao += ` | Volume: ${item.volume.toFixed(3)} m³`;
+
+itens.push(descricao);
+
+}
+
+});
+
+const texto = `OBRA: Jardim Bacabal
 Mestre de Obra: Carlos
 Engenheiro: Felipe Rodrigues
 
 Período: ${periodo}
 
-Volume Paredes: ${totalParedes.toFixed(3)} m³
-Volume Lajes: ${totalLajes.toFixed(3)} m³
+VOLUME DE PAREDES:
+${totais.totalParedes.toFixed(3)} m³
 
-Volume total solicitado (c/ 10% perda):
+VOLUME DE LAJES:
+${totais.totalLajes.toFixed(3)} m³
+
+VOLUME TOTAL SOLICITADO (COM 10% DE PERDA):
 ${volumeComPerda.toFixed(3)} m³
 
-Peso real:
+PESO ESTIMADO:
 ${peso.toFixed(2)} toneladas
 
-Itens concretados:
-${selecionadas.join("\n")}
+ITENS SELECIONADOS:
+${itens.join("\n")}
 
-Total de paredes: ${qtdP}
-Total de lajes: ${qtdL}`
+Total de paredes: ${totais.qtdP}
+Total de lajes: ${totais.qtdL}
 
-let url="https://wa.me/?text="+encodeURIComponent(texto)
-window.open(url,"_blank")
+Espessura das lajes: 10 cm`;
+
+const url = "https://wa.me/?text=" + encodeURIComponent(texto);
+
+window.open(url,"_blank");
 
 }
 
-criarPares()
-criarLajes()
+// ======================================
+// INICIALIZAÇÃO
+// ======================================
+
+criarPares();
+criarLajes();
+atualizar();
 
 </script>
 
